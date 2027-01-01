@@ -19,7 +19,7 @@ public class MaterialVariantDataMixin extends VariantData {
     private List<String> contexts = List.of("default");
 
     @Inject(method = "combine", at = @At("RETURN"))
-    private void combine(MaterialData material, CallbackInfoReturnable<ImprovementData> cir) {
+    private void combine(MaterialData material, CallbackInfoReturnable<VariantData> cir) {
         ContextData.combineVariantData(
                 this,
                 cir.getReturnValue(),

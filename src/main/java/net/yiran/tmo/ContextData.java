@@ -2,6 +2,7 @@ package net.yiran.tmo;
 
 import com.google.common.collect.Multimap;
 import com.google.common.reflect.TypeToken;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.yiran.tmo.core.IMaterialData;
@@ -20,7 +21,7 @@ import java.util.Map;
 public class ContextData {
     public static Type TYPE = new TypeToken<Map<String, ContextData>>() {
     }.getType();
-    public Multimap<Attribute, AttributeModifier> attributes;
+    public Multimap<Holder<Attribute>, AttributeModifier> attributes;
     public EffectData effects = new EffectData();
 
     public static ContextData buildDefaultContextData(MaterialData data) {
@@ -31,7 +32,7 @@ public class ContextData {
     }
 
     public static void combineVariantData(VariantData THIS, VariantData result, List<String> contexts, MaterialMultiplier extract, MaterialData material) {
-        List<Multimap<Attribute, AttributeModifier>> attributeList = new ArrayList<>();
+        List<Multimap<Holder<Attribute>, AttributeModifier>> attributeList = new ArrayList<>();
         attributeList.add(THIS.attributes);
         attributeList.add(AttributeHelper.multiplyModifiers(extract.primaryAttributes, material.primary));
         attributeList.add(AttributeHelper.multiplyModifiers(extract.secondaryAttributes, material.secondary));

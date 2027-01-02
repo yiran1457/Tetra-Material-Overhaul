@@ -4,6 +4,6 @@
       "text": "${mod_name} resources"
     },
     "pack_format": 34,
-    "supported_formats": [34, 48]
+    "supported_formats": [34, 34]
   }
 }

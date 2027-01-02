@@ -3,6 +3,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.140'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -163,5 +164,36 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+// CurseForge 发布：token 只从 ~/.gradle/gradle.properties 的 curseforge_api_key 或环境变量读取，不写入仓库。
+def cfToken = providers.gradleProperty("curseforge_api_key")
+        .orElse(providers.environmentVariable("CURSEFORGE_API_KEY"))
+
+publishMods {
+    dryRun = true
+    // NeoForge 1.21.1（ModDevGradle，无混淆）产物在 build/libs/
+    file = tasks.named('jar').flatMap { it.archiveFile }
+    displayName = "${mod_name}-${mod_version}"
+    changelog = """Ported Tetra Material Overhaul to Minecraft 1.21.1 / NeoForge 21.1.267 / Tetra 7.0.0 (mutil 7.0.1).
+- Migrated materials, module variants and improvements to Tetra 7's Holder<Attribute> / AttributeModifier data model.
+- Updated Mixin targets and base APIs for Tetra 7.0.0, removed refmap and switched to neoforge.mods.toml.
+- Unified Gradle wrapper to 9.4.1 and set pack_format 34 for Minecraft 1.21.1."""
+    type = ALPHA
+    modLoaders.add("neoforge")
+    maxRetries = 3
+
+    curseforge {
+        projectId = "1377793"
+        projectSlug = "tetra-material-overhaul"
+        accessToken = cfToken
+        minecraftVersions.add("1.21.1")
+        client = true
+        server = true
+        javaVersions.add(JavaVersion.VERSION_21)
+        changelogType = "markdown"
+        requires("tetra")
+        requires("mutil")
     }
 }
